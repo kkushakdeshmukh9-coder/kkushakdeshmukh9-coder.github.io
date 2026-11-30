@@ -1,2 +1,22 @@
-# kkushakdeshmukh9-coder.github.io
-GEHA Pune early list — public pre-registration page
+# GEHA Pune early list
+
+Public pre-registration page for GEHA’s Pune pilot.
+
+- Live page (GitHub Pages, once enabled): https://kkushakdeshmukh9-coder.github.io/geha-pune/
+- Submissions are emailed to **gehahomes@gmail.com** via [FormSubmit](https://formsubmit.co).
+- The first submission sends a one-time “Activate Form” email to that address. After you click it, new signups (and any already held, for 30 days) arrive in the inbox.
+
+This page is not the product, not a public launch, and not an app-store listing.
+
+## Fields collected
+
+Name, email and/or phone, role, Pune locality, budget band, move-in month, consent, and a hidden `source` value (from `?src=` on the link).
+
+## Channel links
+
+Add `?src=` so we can see where signups came from:
+
+- Instagram bio: `?src=ig_bio`
+- Feed post: `?src=ig_feed`
+- Story: `?src=ig_story`
+- Reels 1–5: `?src=ig_reel1` … `ig_reel5`

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-register for GEHA’s Pune pilot</title>
+  <meta name="description" content="Join the GEHA Pune early list. First access to the private pilot, a Founding Member badge, priority listing review, and a direct line to the founder. Starting in Hinjewadi, Wakad and Baner.">
+  <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E11931;
+      --red-deep: #B01024;
+      --ink: #0A0A0A;
+      --card: #141416;
+      --graphite: #1E1E22;
+      --ash: #A0A2A8;
+      --fog: #F5F5F5;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Manrope, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--fog);
+      line-height: 1.5;
+    }
+    a { color: var(--red-deep); }
+    header {
+      background: var(--red);
+      color: var(--white);
+      padding: 20px 24px 72px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .wordmark {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: inherit;
+    }
+    .wordmark img { height: 28px; width: auto; display: block; }
+    .wordmark span {
+      font-weight: 800; letter-spacing: 0.22em;
+      font-size: 18px; text-transform: uppercase;
+    }
+    .kicker {
+      margin: 36px 0 10px;
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(36px, 8vw, 56px);
+      line-height: 1.08;
+      margin: 0 0 16px;
+    }
+    .lede {
+      font-size: 16px; font-weight: 500;
+      max-width: 38em; margin: 0;
+      color: rgba(255,255,255,0.92);
+    }
+    main { margin-top: -44px; padding: 0 16px 64px; }
+    .panel {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 40px rgba(10,10,10,0.08);
+    }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .intro { color: #333; margin: 0 0 24px; }
+    .perks {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 32px;
+    }
+    .perk {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      background: var(--fog);
+      border-radius: 14px;
+    }
+    .tick {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--red); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; line-height: 1;
+    }
+    .perk h3 { margin: 0 0 2px; font-size: 15px; font-weight: 800; }
+    .perk p { margin: 0; font-size: 14px; color: #444; }
+    form { display: grid; gap: 16px; }
+    label, .legend {
+      display: block;
+      font-size: 13px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hint { font-weight: 500; color: #666; }
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%;
+      border: 1px solid #d8d8dc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: 500 16px/1.4 Manrope, system-ui, sans-serif;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--red);
+      border-color: var(--red);
+    }
+    fieldset {
+      border: 1px solid #ececec;
+      border-radius: 14px;
+      margin: 0;
+      padding: 12px 14px 14px;
+    }
+    legend { padding: 0 6px; font-size: 13px; font-weight: 700; }
+    .choices { display: grid; gap: 8px; }
+    .choices.two { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 540px) { .choices.two { grid-template-columns: 1fr; } }
+    .choice {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; font-weight: 500;
+    }
+    .choice input { margin-top: 3px; accent-color: var(--red); }
+    .consent {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; background: var(--fog);
+      padding: 14px; border-radius: 12px;
+    }
+    .consent input { margin-top: 3px; accent-color: var(--red); }
+    button[type="submit"] {
+      appearance: none; border: 0;
+      background: var(--red); color: var(--white);
+      font: 800 16px/1 Manrope, system-ui, sans-serif;
+      padding: 16px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover { background: var(--red-deep); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+    .error {
+      display: none;
+      background: #fff1f2;
+      color: var(--red-deep);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px; font-weight: 600;
+    }
+    .error.show { display: block; }
+    .privacy {
+      font-size: 13px; color: #555;
+      margin: 8px 0 0;
+    }
+    .honey { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+    footer {
+      text-align: center;
+      padding: 8px 24px 48px;
+      color: #666; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="wordmark">
+        <img src="data:image/png;base64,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" alt="">
+        <span>GEHA</span>
+      </div>
+      <p class="kicker">Pune early list</p>
+      <h1>Pre-register for GEHA’s Pune pilot.</h1>
+      <p class="lede">Get first access before a wider release. No fee to join the list, and this is not an app-store download.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div class="panel">
+        <h2>Early-list benefits</h2>
+        <p class="intro">GEHA is a property discovery, roommate compatibility and social housing platform, starting in Pune. This list is so we can invite you when a private pilot opens in your area.</p>
+        <div class="perks">
+          <div class="perk">
+            <div class="tick">✓</div>
+            <div>
+              <h3>First access to the Pune pilot</h3>
+              <p>Early-list members are invited before a wider release, starting in Hinjewadi, Wakad and Baner.</p>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="tick">✓</div>
+            <div>
+              <h3>Founding Member badge</h3>
+              <p>A badge on your GEHA profile when you join the pilot.</p>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="tick">✓</div>
+            <div>
+              <h3>Priority listing review</h3>
+              <p>If you’re offering a room, your listing goes to the front of the review queue.</p>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="tick">✓</div>
+            <div>
+              <h3>A direct line to the founder</h3>
+              <p>Tell us what to build. Plus early invites to GEHA flatmate meetups in Pune.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Join the early list</h2>
+        <p class="intro">Please fill in at least one of email or phone so we can reach you.</p>
+
+        <form id="signup" action="https://formsubmit.co/gehahomes@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="GEHA Pune early list — new pre-registration">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" id="next" value="">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="source" id="source" value="direct">
+
+          <div>
+            <label for="name">Your name <span class="hint">(required)</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div>
+            <label for="email">Email <span class="hint">(email or phone required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+          </div>
+
+          <div>
+            <label for="phone">Phone / WhatsApp <span class="hint">(email or phone required)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit number">
+          </div>
+
+          <div>
+            <label for="role">I am <span class="hint">(required)</span></label>
+            <select id="role" name="role" required>
+              <option value="" selected disabled>Select one</option>
+              <option>Looking for a room or a flatmate</option>
+              <option>I have a room to offer</option>
+              <option>I’m a broker / housing agent</option>
+              <option>More than one of these</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Which Pune area(s) interest you? <span class="hint">(pick at least one)</span></legend>
+            <div class="choices two">
+              <label class="choice"><input type="checkbox" name="locality" value="Hinjewadi"> Hinjewadi</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Wakad"> Wakad</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Baner"> Baner</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Kothrud"> Kothrud</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Karve Nagar"> Karve Nagar</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Bavdhan"> Bavdhan</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Kharadi"> Kharadi</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Viman Nagar"> Viman Nagar</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Wadgaon Sheri"> Wadgaon Sheri</label>
+              <label class="choice"><input type="checkbox" name="locality" value="Other / not sure"> Other / not sure</label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="budget">Monthly budget band <span class="hint">(required)</span></label>
+            <select id="budget" name="budget" required>
+              <option value="" selected disabled>Select one</option>
+              <option>Under ₹10,000</option>
+              <option>₹10,000–15,000</option>
+              <option>₹15,000–20,000</option>
+              <option>₹20,000–30,000</option>
+              <option>₹30,000+</option>
+              <option>Not sure / prefer not to say</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="movein">When do you want to move in, or have the room ready? <span class="hint">(required)</span></label>
+            <select id="movein" name="movein" required>
+              <option value="" selected disabled>Select one</option>
+              <option>December 2026</option>
+              <option>January 2027</option>
+              <option>February 2027</option>
+              <option>March 2027 or later</option>
+              <option>Just exploring for now</option>
+            </select>
+          </div>
+
+          <label class="consent">
+            <input id="consent" name="consent" type="checkbox" value="I agree that GEHA may use these details only to contact me about early access and the Pune pilot. I can ask to be removed at any time." required>
+            <span>I agree that GEHA may use these details only to contact me about early access and the Pune pilot. I can ask to be removed at any time.</span>
+          </label>
+
+          <p id="form-error" class="error" role="alert"></p>
+          <button type="submit" id="submit-btn">Pre-register</button>
+          <p class="privacy">We’ll contact you only about GEHA early access. You can opt out anytime. This list is not a public launch. Submissions are emailed to GEHA at gehahomes@gmail.com.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>GEHA · Find your people. Find your place.<br>@gehahomes · starting in Pune</p>
+  </footer>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var src = params.get("src") || params.get("source") || "";
+      if (!src && params.get("utm_source")) {
+        src = (params.get("utm_source") || "") + (params.get("utm_medium") ? "_" + params.get("utm_medium") : "");
+      }
+      document.getElementById("source").value = src || "direct";
+      var next = location.href.replace(/[?#].*$/, "").replace(/index\.html$/, "");
+      if (!next.endsWith("/")) next += "/";
+      document.getElementById("next").value = next + "thanks.html";
+
+      var form = document.getElementById("signup");
+      var error = document.getElementById("form-error");
+      form.addEventListener("submit", function (e) {
+        error.classList.remove("show");
+        error.textContent = "";
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var role = document.getElementById("role").value;
+        var budget = document.getElementById("budget").value;
+        var movein = document.getElementById("movein").value;
+        var areas = form.querySelectorAll('input[name="locality"]:checked');
+        var consent = document.getElementById("consent").checked;
+        var msg = "";
+        if (!name) msg = "Please enter your name.";
+        else if (!email && !phone) msg = "Please add an email or a phone / WhatsApp number.";
+        else if (!role) msg = "Please tell us whether you are looking, listing, or a broker.";
+        else if (!areas.length) msg = "Please pick at least one Pune area.";
+        else if (!budget) msg = "Please choose a budget band.";
+        else if (!movein) msg = "Please choose a move-in month.";
+        else if (!consent) msg = "Please tick the consent box to continue.";
+        if (msg) {
+          e.preventDefault();
+          error.textContent = msg;
+          error.classList.add("show");
+          error.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        document.getElementById("submit-btn").disabled = true;
+      });
+    })();
+  </script>
+</body>
+</html>
