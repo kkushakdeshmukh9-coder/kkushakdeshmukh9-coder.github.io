@@ -7,6 +7,8 @@ Public pre-registration page for GEHA’s Pune pilot.
 - Submissions are emailed to **gehahomes@gmail.com** via [FormSubmit](https://formsubmit.co).
 - The first submission sends a one-time “Activate Form” email to that address. After you click it, new signups (and any already held, for 30 days) arrive in the inbox.
 
+- Each signup is also added as a row in the private “GEHA pre-registrations” Google Sheet, through the Apps Script web app (code in `sheet/save-signups.gs`) set in `SHEET_URL` in `index.html`. If either the email or the sheet fails, the other still keeps the signup.
+
 This page is not the product, not a public launch, and not an app-store listing.
 
 ## Fields collected

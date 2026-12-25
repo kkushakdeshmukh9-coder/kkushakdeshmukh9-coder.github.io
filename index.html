@@ -313,7 +313,7 @@
           </label>
           <p id="form-error" class="error" role="alert"></p>
           <button type="submit" id="submit-btn">Pre-register free</button>
-          <p class="privacy">No fee to join. We’ll contact you only about GEHA early access. Your details are emailed to GEHA at gehahomes@gmail.com and are not shown publicly.</p>
+          <p class="privacy">No fee to join. We’ll contact you only about GEHA early access. Your details are emailed to GEHA at gehahomes@gmail.com, saved in GEHA’s private sign-up list, and are not shown publicly.</p>
         </form>
       </div>
     </div>
@@ -351,6 +351,25 @@
       var base = location.href.replace(/[?#].*$/, "").replace(/index\.html$/, "");
       if (!base.endsWith("/")) base += "/";
       document.getElementById("next").value = base + "thanks.html?code=" + encodeURIComponent(code);
+
+      // Web app address of the script inside the private "GEHA pre-registrations" Google Sheet. Empty means email only.
+      var SHEET_URL = "";
+      function saveToSheet(data) {
+        if (!SHEET_URL) return Promise.reject(new Error("no sheet"));
+        var row = {};
+        data.forEach(function (value, key) { row[key] = value; });
+        // Sent as plain text because Apps Script can't answer the browser's check for JSON requests.
+        var saved = fetch(SHEET_URL, { method: "POST", body: JSON.stringify(row), keepalive: true })
+          .then(function (res) { return res.json(); })
+          .then(function (out) { if (!out.ok) throw new Error(out.error || "not saved"); });
+        var tooSlow = new Promise(function (_, reject) {
+          setTimeout(function () { reject(new Error("sheet timed out")); }, 10000);
+        });
+        return Promise.race([saved, tooSlow]);
+      }
+      function settle(promise) {
+        return promise.then(function () { return true; }, function () { return false; });
+      }
 
       var form = document.getElementById("signup");
       var error = document.getElementById("form-error");
@@ -391,13 +410,16 @@
         btn.disabled = true; btn.textContent = "Sending…";
         var data = new FormData(form);
         data.set("locality", Array.prototype.map.call(areas, function (a) { return a.value; }).join(", "));
-        fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-          method: "POST", headers: { Accept: "application/json" }, body: data
+        var emailed = fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+          method: "POST", headers: { Accept: "application/json" }, body: data, keepalive: true
         }).then(function (res) {
           return res.json().then(function (out) {
             if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "not sent");
           });
-        }).then(function () {
+        });
+        // The sign-up counts as sent if the email or the spreadsheet row went through, so one failing doesn't lose it.
+        Promise.all([settle(emailed), settle(saveToSheet(data))]).then(function (sent) {
+          if (!sent[0] && !sent[1]) throw new Error("not sent");
           location.href = document.getElementById("next").value;
         }).catch(function () {
           btn.disabled = false; btn.textContent = btnText;
