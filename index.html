@@ -237,7 +237,7 @@
           <input type="hidden" name="_subject" value="GEHA Pune Founding 500 — new pre-registration">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" id="next" value="">
+          <input type="hidden" name="_next" id="next" value="https://kkushakdeshmukh9-coder.github.io/thanks.html">
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
           <input type="hidden" name="source" id="source" value="direct">
           <input type="hidden" name="my_referral_code" id="mycode" value="">
@@ -324,7 +324,8 @@
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
-      var src = params.get("src") || params.get("source") || "";
+      // The short link already carries src=ig_bio, so an invite link adds its own src after it: the last one wins.
+      var src = params.getAll("src").pop() || params.get("source") || "";
       if (!src && params.get("ref")) src = "referral";
       if (!src && params.get("utm_source")) src = params.get("utm_source") + (params.get("utm_medium") ? "_" + params.get("utm_medium") : "");
       document.getElementById("source").value = src || "direct";
@@ -383,7 +384,27 @@
         try {
           document.getElementById("ts").value = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: false });
         } catch (err) {}
-        document.getElementById("submit-btn").disabled = true;
+        // Send in the background so visitors always land on our own thank-you page, never on FormSubmit's.
+        e.preventDefault();
+        var btn = document.getElementById("submit-btn");
+        var btnText = btn.textContent;
+        btn.disabled = true; btn.textContent = "Sending…";
+        var data = new FormData(form);
+        data.set("locality", Array.prototype.map.call(areas, function (a) { return a.value; }).join(", "));
+        fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+          method: "POST", headers: { Accept: "application/json" }, body: data
+        }).then(function (res) {
+          return res.json().then(function (out) {
+            if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "not sent");
+          });
+        }).then(function () {
+          location.href = document.getElementById("next").value;
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = btnText;
+          error.textContent = "Sorry, that didn’t send. Please check your internet and try again.";
+          error.classList.add("show");
+          error.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
       });
     })();
   </script>
