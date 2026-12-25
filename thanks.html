@@ -57,8 +57,7 @@
         try { code = localStorage.getItem("geha_code") || ""; } catch (e) { code = ""; }
       }
       if (!/^GEHA-[A-Z0-9]{5}$/.test(code)) return;
-      var base = location.href.replace(/[?#].*$/, "").replace(/thanks\.html$/, "");
-      var link = base + "?ref=" + code + "&src=referral";
+      var link = "https://tinyurl.com/gehapune?ref=" + code + "&src=referral";
       document.getElementById("code").textContent = code;
       document.getElementById("card").className = "card show";
       var text = "I just pre-registered for GEHA, a Pune flatmate and home-finding platform being built around lifestyle profiles. Join the Founding 500 with my code " + code + ": " + link;

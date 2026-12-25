@@ -22,6 +22,6 @@ Add `?src=` so we can see where signups came from:
 - Story: `?src=ig_story`
 - Reels 1–5: `?src=ig_reel1` … `ig_reel5`
 
-## Do not use short links
+## Short link
 
-is.gd times out on Indian mobile networks. Use the full URL above (https://kkushakdeshmukh9-coder.github.io/) until a gehahomes GitHub org exists.
+Use https://tinyurl.com/gehapune (opens the page with `?src=ig_bio`). Anything added after it, such as `?ref=GEHA-XXXXX&src=referral`, is passed on, and the last `src` wins. Do not use is.gd: it times out on Indian mobile networks.
